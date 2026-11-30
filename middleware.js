@@ -4,10 +4,6 @@ export function middleware(request) {
   const { pathname } = request.nextUrl;
   const authToken = request.cookies.get('auth_token');
   
-  // 调试信息
-  console.log('Current path:', pathname);
-  console.log('Auth token:', authToken);
-
   // 允许静态资源、API、登录页、注册页
   if (pathname.startsWith('/api') || 
       pathname.startsWith('/_next') || 

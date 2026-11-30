@@ -8,6 +8,12 @@ ai-local.json
 tsconfig.tsbuildinfo
 mock-login-callback.ts
 .env.local
+.env*
+!.env.example
+users.db
+users.db-*
+*.sqlite
+*.sqlite-*
 /src/test/crawler
 /src/test/mock
 /local-db

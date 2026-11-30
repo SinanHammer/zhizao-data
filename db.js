@@ -15,15 +15,15 @@ export async function getDB() {
     await db.run(`CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT UNIQUE NOT NULL,
-      password TEXT NOT NULL
+      password_hash TEXT NOT NULL
     )`);
   }
   return dbPromise;
 }
 
-export async function createUser(name, password) {
+export async function createUser(name, passwordHash) {
   const db = await getDB();
-  await db.run('INSERT INTO users (name, password) VALUES (?, ?)', [name, password]);
+  await db.run('INSERT INTO users (name, password_hash) VALUES (?, ?)', [name, passwordHash]);
 }
 
 export async function getUserByName(name) {
